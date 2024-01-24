@@ -3,10 +3,12 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.opera.OperaDriver;
 import org.testng.Assert;
 import org.testng.annotations.AfterMethod;
 import org.testng.annotations.BeforeMethod;
 import org.testng.annotations.Test;
+
 public class FirstTest {
     //-------------------Global Variables-----------------------------------
 //Declare a Webdriver variable
@@ -16,9 +18,9 @@ public class FirstTest {
     //----------------------Test Setup-----------------------------------
     @BeforeMethod
     public void setupTest() {
-        System.setProperty("webdriver.gecko.driver", "geckodriver.exe");
+        System.setProperty("webdriver.chrome.driver", "chromedriver.exe");
 //Create a new ChromeDriver
-        driver = new FirefoxDriver();
+        driver = new ChromeDriver();
 //Go to www.swtestacademy.com
         driver.navigate().to(testURL);
     }

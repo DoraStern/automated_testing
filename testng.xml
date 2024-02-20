@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd" >
+<suite name="AllTestsSuite">
+    <test thread-count="5" name="SignUpTestOnChrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="SignUpTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="SignUpTestOnFirefox">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="SignUpTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="SignUpTestOnOpera">
+        <parameter name="browser" value="opera"/>
+        <classes>
+            <class name="SignUpTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="ContactStoreChrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="ContactStoreTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="ContactStoreFirefox">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="ContactStoreTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="ContactStoreOpera">
+        <parameter name="browser" value="opera"/>
+        <classes>
+            <class name="ContactStoreTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="ChangeUserInfoChrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="ChangeUserInfoTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="ChangeUserInfoFirefox">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="ChangeUserInfoTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="ChangeUserInfoOpera">
+        <parameter name="browser" value="opera"/>
+        <classes>
+            <class name="ChangeUserInfoTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="AddOrRemoveItemFromFavoritesChrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="AddRemoveFromFavoritesTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="AddOrRemoveItemFromFavoritesFirefox">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="AddRemoveFromFavoritesTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="AddOrRemoveItemFromFavoritesOpera">
+        <parameter name="browser" value="opera"/>
+        <classes>
+            <class name="AddRemoveFromFavoritesTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="SelectAndPayOrderChrome">
+        <parameter name="browser" value="chrome"/>
+        <classes>
+            <class name="SelectItemsAndPayOrderTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="SelectAndPayOrderFirefox">
+        <parameter name="browser" value="firefox"/>
+        <classes>
+            <class name="SelectItemsAndPayOrderTest"/>
+        </classes>
+    </test>
+    <test thread-count="5" name="SelectAndPayOrderOpera">
+        <parameter name="browser" value="opera"/>
+        <classes>
+            <class name="SelectItemsAndPayOrderTest"/>
+        </classes>
+    </test>
+</suite>

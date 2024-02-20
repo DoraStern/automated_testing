@@ -1,9 +1,14 @@
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
-import org.testng.annotations.AfterMethod;
-import org.testng.annotations.BeforeMethod;
-import org.testng.annotations.Test;
+import org.openqa.selenium.firefox.FirefoxBinary;
+import org.openqa.selenium.firefox.FirefoxDriver;
+import org.openqa.selenium.firefox.FirefoxOptions;
+import org.openqa.selenium.opera.OperaDriver;
+import org.openqa.selenium.opera.OperaOptions;
+import org.testng.annotations.*;
+
+import java.io.File;
 
 public class ContactStoreTest {
     //-------------------Global Variables-----------------------------------
@@ -12,13 +17,42 @@ public class ContactStoreTest {
     //Declare a test URL variable
     public String testURL = "https://practicesoftwaretesting.com/";
     //----------------------Test Setup-----------------------------------
-    @BeforeMethod
-    public void setupTest() {
-        System.setProperty("webdriver.chrome.driver", "chromedriver.exe");
-//Create a new ChromeDriver
-        driver = new ChromeDriver();
-//Go to www.swtestacademy.com
+    @BeforeTest
+    @Parameters("browser")
+    public void setupTest(@Optional("opera")  String browser) throws Exception{
+
+        if (browser.equalsIgnoreCase("firefox")) {
+            System.setProperty("webdriver.gecko.driver", "geckodriver.exe");
+            File pathBinary = new File("C:\\Users\\Korisnik\\AppData\\Local\\Mozilla Firefox\\firefox.exe");
+            FirefoxBinary firefoxBinary = new FirefoxBinary(pathBinary);
+            FirefoxOptions options = new FirefoxOptions().setBinary(firefoxBinary);
+            driver = new FirefoxDriver(options);
+        }
+        else if (browser.equalsIgnoreCase("chrome")) {
+            System.setProperty("webdriver.chrome.driver", "chromedriver.exe");
+            driver = new ChromeDriver();
+        }
+        else if (browser.equalsIgnoreCase("opera")) {
+            System.setProperty("webdriver.opera.driver", "operadriver.exe");
+            File pathBinary = new File("C:\\Users\\Korisnik\\AppData\\Local\\Programs\\Opera\\opera.exe");
+            OperaOptions operaOptions= new OperaOptions();
+            operaOptions.setBinary(pathBinary);
+            driver = new OperaDriver(operaOptions);
+        }
+
+        else {
+            throw new Exception("Incorrect Browser");
+        }
+
+
+
+
+
+
+        // Go to www.swtestacademy.com
         driver.navigate().to(testURL);
+
+
     }
     @Test
     public void ContactStore() throws InterruptedException {

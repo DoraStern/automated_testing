@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="Failed suite [AllTestsSuite]" guice-stage="DEVELOPMENT" verbose="0">
+  <test thread-count="5" name="AddOrRemoveItemFromFavoritesChrome(failed)" verbose="0">
+    <parameter name="browser" value="chrome"/>
+    <classes>
+      <class name="AddRemoveFromFavoritesTest">
+        <methods>
+          <include name="teardownTest"/>
+          <include name="AddRemoveFromFavorites"/>
+          <include name="setupTest"/>
+        </methods>
+      </class> <!-- AddRemoveFromFavoritesTest -->
+    </classes>
+  </test> <!-- AddOrRemoveItemFromFavoritesChrome(failed) -->
+  <test thread-count="5" name="AddOrRemoveItemFromFavoritesFirefox(failed)" verbose="0">
+    <parameter name="browser" value="firefox"/>
+    <classes>
+      <class name="AddRemoveFromFavoritesTest">
+        <methods>
+          <include name="teardownTest"/>
+          <include name="AddRemoveFromFavorites"/>
+          <include name="setupTest"/>
+        </methods>
+      </class> <!-- AddRemoveFromFavoritesTest -->
+    </classes>
+  </test> <!-- AddOrRemoveItemFromFavoritesFirefox(failed) -->
+  <test thread-count="5" name="AddOrRemoveItemFromFavoritesOpera(failed)" verbose="0">
+    <parameter name="browser" value="opera"/>
+    <classes>
+      <class name="AddRemoveFromFavoritesTest">
+        <methods>
+          <include name="teardownTest"/>
+          <include name="AddRemoveFromFavorites"/>
+          <include name="setupTest"/>
+        </methods>
+      </class> <!-- AddRemoveFromFavoritesTest -->
+    </classes>
+  </test> <!-- AddOrRemoveItemFromFavoritesOpera(failed) -->
+</suite> <!-- Failed suite [AllTestsSuite] -->

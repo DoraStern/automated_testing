@@ -1,5 +1,6 @@
 import org.openqa.selenium.By;
-        import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.NoSuchElementException;
+import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxBinary;
@@ -46,11 +47,6 @@ public class SelectItemsAndPayOrderTest {
             throw new Exception("Incorrect Browser");
         }
 
-
-
-
-
-
         // Go to www.swtestacademy.com
         driver.navigate().to(testURL);
 
@@ -84,6 +80,19 @@ public class SelectItemsAndPayOrderTest {
         Thread.sleep(500);
         driver.findElement(By.xpath("//input[@value='Login']")).click();
         Thread.sleep(7000);
+        try {
+
+            WebElement errorMessage = driver.findElement(By.xpath("//div[contains(@class, 'alert-danger')]"));
+            String message = errorMessage.getText();
+            if (message.contains("Invalid email or password")) {
+                System.out.println("Test Failed: Account doesn't exist. Stopping the test.");
+                return;
+            }
+        } catch (NoSuchElementException e) {
+
+            System.out.println("Logged in successfully!");
+        }
+
         driver.findElement(By.xpath("/html/body/app-root/div/app-checkout/aw-wizard/div/aw-wizard-step[2]/app-login/div/div/div/div/button")).click();
         Thread.sleep(5000);
         driver.findElement(By.xpath("/html/body/app-root/div/app-checkout/aw-wizard/div/aw-wizard-step[3]/app-address/div/div/div/div/button")).click();

@@ -74,7 +74,7 @@ public class AddRemoveFromFavoritesTest {
                 return;
             }
         } catch (NoSuchElementException e) {
-            
+
             System.out.println("Logged in successfully!");
         }
 

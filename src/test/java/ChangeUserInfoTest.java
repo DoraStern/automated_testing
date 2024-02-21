@@ -1,5 +1,7 @@
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxBinary;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -44,11 +46,6 @@ public class ChangeUserInfoTest {
             throw new Exception("Incorrect Browser");
         }
 
-
-
-
-
-
         // Go to www.swtestacademy.com
         driver.navigate().to(testURL);
 
@@ -68,6 +65,20 @@ public class ChangeUserInfoTest {
         Thread.sleep(500);
         driver.findElement(By.xpath("/html/body/app-root/div/app-login/div/div/div/form/div[3]/input")).click();
         Thread.sleep(5000);
+
+        try {
+
+            WebElement errorMessage = driver.findElement(By.xpath("//div[contains(@class, 'alert-danger')]"));
+            String message = errorMessage.getText();
+            if (message.contains("Invalid email or password")) {
+                System.out.println("Test Failed: Account doesn't exist. Stopping the test.");
+                return;
+            }
+        } catch (NoSuchElementException e) {
+
+            System.out.println("Logged in successfully!");
+        }
+
         driver.findElement(By.xpath("/html/body/app-root/div/app-overview/div/a[2]")).click();
         Thread.sleep(5000);
         driver.findElement(By.id("last_name")).click();

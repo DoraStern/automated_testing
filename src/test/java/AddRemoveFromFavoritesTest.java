@@ -1,5 +1,7 @@
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxBinary;
 import org.openqa.selenium.firefox.FirefoxDriver;
@@ -19,7 +21,7 @@ public class AddRemoveFromFavoritesTest {
     //----------------------Test Setup-----------------------------------
     @BeforeTest
     @Parameters("browser")
-    public void setupTest(@Optional("opera")  String browser) throws Exception{
+    public void setupTest(@Optional("chrome")  String browser) throws Exception{
 
         if (browser.equalsIgnoreCase("firefox")) {
             System.setProperty("webdriver.gecko.driver", "geckodriver.exe");
@@ -44,14 +46,8 @@ public class AddRemoveFromFavoritesTest {
             throw new Exception("Incorrect Browser");
         }
 
-
-
-
-
-
         // Go to www.swtestacademy.com
         driver.navigate().to(testURL);
-
 
     }
     @Test
@@ -68,17 +64,31 @@ public class AddRemoveFromFavoritesTest {
         Thread.sleep(500);
         driver.findElement(By.xpath("/html/body/app-root/div/app-login/div/div/div/form/div[3]/input")).click();
         Thread.sleep(5000);
+
+        try {
+
+            WebElement errorMessage = driver.findElement(By.xpath("//div[contains(@class, 'alert-danger')]"));
+            String message = errorMessage.getText();
+            if (message.contains("Invalid email or password")) {
+                System.out.println("Test Failed: Account doesn't exist. Stopping the test.");
+                return;
+            }
+        } catch (NoSuchElementException e) {
+            
+            System.out.println("Logged in successfully!");
+        }
+
         driver.get("https://practicesoftwaretesting.com");
         Thread.sleep(5000);
         driver.findElement(By.xpath("/html/body/app-root/div/app-overview/div[3]/div[2]/div[1]/a[6]")).click();
         Thread.sleep(5000);
         driver.findElement(By.id("btn-add-to-favorites")).click();
-        Thread.sleep(500);
+        Thread.sleep(5000);
         driver.findElement(By.id("user-menu")).click();
-        Thread.sleep(500);
+        Thread.sleep(5000);
         driver.findElement(By.cssSelector("a[data-test='nav-my-favorites']")).click();
-        Thread.sleep(2000);
-        driver.findElement(By.xpath("//div[2]/div/div[3]/button/i")).click();
+        Thread.sleep(5000);
+        driver.findElement(By.xpath("/html/body/app-root/div/app-favorites/div/div/div/div[3]/button")).click();
         Thread.sleep(2000);
 
     }

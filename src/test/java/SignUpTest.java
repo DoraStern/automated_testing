@@ -1,11 +1,14 @@
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxBinary;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.opera.OperaDriver;
 import org.openqa.selenium.opera.OperaOptions;
+import org.testng.Assert;
 import org.testng.annotations.*;
 
 import java.io.File;
@@ -45,11 +48,6 @@ public class SignUpTest {
             throw new Exception("Incorrect Browser");
         }
 
-
-
-
-
-
                 // Go to www.swtestacademy.com
                 driver.navigate().to(testURL);
 
@@ -59,7 +57,7 @@ public class SignUpTest {
     public void SignUp() throws InterruptedException {
         driver.get("https://practicesoftwaretesting.com/");
         driver.findElement(By.linkText("Sign in")).click();
-        Thread.sleep(500);
+        Thread.sleep(1000);
         driver.findElement(By.linkText("Register your account")).click();
         Thread.sleep(500);
         driver.findElement(By.id("first_name")).click();
@@ -99,6 +97,19 @@ public class SignUpTest {
 
         driver.findElement(By.xpath("//button[@type='submit']")).click();
         Thread.sleep(3000);
+
+        try {
+
+            WebElement errorMessage = driver.findElement(By.xpath("//div[contains(@class, 'alert-danger')]"));
+            String message = errorMessage.getText();
+            if (message.contains("A customer with this email address already exists.")) {
+                System.out.println("Test Failed: Account already exists. Stopping the test.");
+                Assert.fail("Account already exists");
+            }
+        } catch (NoSuchElementException e) {
+
+            System.out.println("Logged in successfully!");
+        }
 
 
     }

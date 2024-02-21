@@ -44,11 +44,6 @@ public class ContactStoreTest {
             throw new Exception("Incorrect Browser");
         }
 
-
-
-
-
-
         // Go to www.swtestacademy.com
         driver.navigate().to(testURL);
 

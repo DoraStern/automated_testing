@@ -8,6 +8,7 @@ import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.opera.OperaDriver;
 import org.openqa.selenium.opera.OperaOptions;
+import org.testng.Assert;
 import org.testng.annotations.*;
 
 import java.io.File;
@@ -61,7 +62,7 @@ public class ChangeUserInfoTest {
         driver.findElement(By.id("email")).sendKeys("ivaiviccc123@test.com");
         Thread.sleep(500);
         driver.findElement(By.id("password")).click();
-        driver.findElement(By.id("password")).sendKeys("lozinka123");
+        driver.findElement(By.id("password")).sendKeys("ozinka123");
         Thread.sleep(500);
         driver.findElement(By.xpath("/html/body/app-root/div/app-login/div/div/div/form/div[3]/input")).click();
         Thread.sleep(5000);
@@ -72,7 +73,7 @@ public class ChangeUserInfoTest {
             String message = errorMessage.getText();
             if (message.contains("Invalid email or password")) {
                 System.out.println("Test Failed: Account doesn't exist. Stopping the test.");
-                return;
+                Assert.fail("Account doesn't exist");
             }
         } catch (NoSuchElementException e) {
 

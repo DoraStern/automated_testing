@@ -62,7 +62,7 @@ public class ChangeUserInfoTest {
         driver.findElement(By.id("email")).sendKeys("ivaiviccc123@test.com");
         Thread.sleep(500);
         driver.findElement(By.id("password")).click();
-        driver.findElement(By.id("password")).sendKeys("ozinka123");
+        driver.findElement(By.id("password")).sendKeys("lozinka123");
         Thread.sleep(500);
         driver.findElement(By.xpath("/html/body/app-root/div/app-login/div/div/div/form/div[3]/input")).click();
         Thread.sleep(5000);
@@ -96,6 +96,16 @@ public class ChangeUserInfoTest {
         Thread.sleep(500);
         driver.findElement(By.xpath("/html/body/app-root/div/app-profile/div/form[1]/div[3]/div/button")).click();
         Thread.sleep(5000);
+
+        try {
+            // Check if success message appears
+            WebElement successMessage = driver.findElement(By.xpath("//*[contains(text(),'Your profile is successfully updated!')]"));
+            System.out.println("Test Passed: Profile updated successfully!");
+        } catch (NoSuchElementException e) {
+            // If success message doesn't appear, fail the test
+            System.out.println("Test Failed: Profile update unsuccessful!");
+            Assert.fail("Profile update unsuccessful!");
+        }
 
     }
     //---------------Test TearDown-----------------------------------

@@ -1,11 +1,14 @@
 import org.openqa.selenium.By;
+import org.openqa.selenium.NoSuchElementException;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.WebElement;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.openqa.selenium.firefox.FirefoxBinary;
 import org.openqa.selenium.firefox.FirefoxDriver;
 import org.openqa.selenium.firefox.FirefoxOptions;
 import org.openqa.selenium.opera.OperaDriver;
 import org.openqa.selenium.opera.OperaOptions;
+import org.testng.Assert;
 import org.testng.annotations.*;
 
 import java.io.File;
@@ -71,6 +74,15 @@ public class ContactStoreTest {
 
         Thread.sleep(500);
 
+        try {
+            // Check if success message appears
+            WebElement successMessage = driver.findElement(By.xpath("//*[contains(text(),'Thanks for your message! We will contact you shortly.')]"));
+            System.out.println("Test Passed: Contact form submitted successfully!");
+        } catch (NoSuchElementException e) {
+            // If success message doesn't appear, fail the test
+            System.out.println("Test Failed: Contact form submission unsuccessful!");
+            Assert.fail("Contact form submission unsuccessful!");
+        }
 
 
     }

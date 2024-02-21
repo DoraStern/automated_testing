@@ -96,6 +96,8 @@ public class SignUpTest {
         Thread.sleep(500);
 
         driver.findElement(By.xpath("//button[@type='submit']")).click();
+        Thread.sleep(4000);
+        driver.findElement(By.id("email"));
         Thread.sleep(3000);
 
         try {
@@ -106,6 +108,7 @@ public class SignUpTest {
                 System.out.println("Test Failed: Account already exists. Stopping the test.");
                 Assert.fail("Account already exists");
             }
+
         } catch (NoSuchElementException e) {
 
             System.out.println("Logged in successfully!");

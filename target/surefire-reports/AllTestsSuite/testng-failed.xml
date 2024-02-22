@@ -1,40 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
 <suite name="Failed suite [AllTestsSuite]" guice-stage="DEVELOPMENT" verbose="0">
-  <test thread-count="5" name="AddOrRemoveItemFromFavoritesChrome(failed)" verbose="0">
-    <parameter name="browser" value="chrome"/>
-    <classes>
-      <class name="AddRemoveFromFavoritesTest">
-        <methods>
-          <include name="teardownTest"/>
-          <include name="AddRemoveFromFavorites"/>
-          <include name="setupTest"/>
-        </methods>
-      </class> <!-- AddRemoveFromFavoritesTest -->
-    </classes>
-  </test> <!-- AddOrRemoveItemFromFavoritesChrome(failed) -->
-  <test thread-count="5" name="AddOrRemoveItemFromFavoritesFirefox(failed)" verbose="0">
+  <test thread-count="5" name="SignUpTestOnFirefox(failed)" verbose="0">
     <parameter name="browser" value="firefox"/>
     <classes>
-      <class name="AddRemoveFromFavoritesTest">
+      <class name="SignUpTest">
         <methods>
-          <include name="teardownTest"/>
-          <include name="AddRemoveFromFavorites"/>
+          <include name="SignUp"/>
           <include name="setupTest"/>
+          <include name="teardownTest"/>
         </methods>
-      </class> <!-- AddRemoveFromFavoritesTest -->
+      </class> <!-- SignUpTest -->
     </classes>
-  </test> <!-- AddOrRemoveItemFromFavoritesFirefox(failed) -->
-  <test thread-count="5" name="AddOrRemoveItemFromFavoritesOpera(failed)" verbose="0">
+  </test> <!-- SignUpTestOnFirefox(failed) -->
+  <test thread-count="5" name="SignUpTestOnOpera(failed)" verbose="0">
     <parameter name="browser" value="opera"/>
     <classes>
-      <class name="AddRemoveFromFavoritesTest">
+      <class name="SignUpTest">
         <methods>
-          <include name="teardownTest"/>
-          <include name="AddRemoveFromFavorites"/>
+          <include name="SignUp"/>
           <include name="setupTest"/>
+          <include name="teardownTest"/>
         </methods>
-      </class> <!-- AddRemoveFromFavoritesTest -->
+      </class> <!-- SignUpTest -->
     </classes>
-  </test> <!-- AddOrRemoveItemFromFavoritesOpera(failed) -->
+  </test> <!-- SignUpTestOnOpera(failed) -->
+  <test thread-count="5" name="ContactStoreFirefox(failed)" verbose="0">
+    <parameter name="browser" value="firefox"/>
+    <classes>
+      <class name="ContactStoreTest">
+        <methods>
+          <include name="ContactStore"/>
+          <include name="setupTest"/>
+          <include name="teardownTest"/>
+        </methods>
+      </class> <!-- ContactStoreTest -->
+    </classes>
+  </test> <!-- ContactStoreFirefox(failed) -->
 </suite> <!-- Failed suite [AllTestsSuite] -->

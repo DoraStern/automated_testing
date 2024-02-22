@@ -89,7 +89,7 @@ public class SignUpTest {
         driver.findElement(By.id("phone")).sendKeys("0117382345");
         Thread.sleep(500);
         driver.findElement(By.id("email")).click();
-        driver.findElement(By.id("email")).sendKeys("ivaiviccc123@test.com");
+        driver.findElement(By.id("email")).sendKeys("pvaiviccc123@test.com");
         Thread.sleep(500);
         driver.findElement(By.id("password")).click();
         driver.findElement(By.id("password")).sendKeys("lozinka123");
@@ -97,7 +97,7 @@ public class SignUpTest {
 
         driver.findElement(By.xpath("//button[@type='submit']")).click();
         Thread.sleep(4000);
-        driver.findElement(By.id("email"));
+        driver.findElement(By.xpath("/html/body/app-root/div/app-login/div/div/div/h3"));
         Thread.sleep(3000);
 
         try {

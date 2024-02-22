@@ -95,11 +95,11 @@ public class ChangeUserInfoTest {
         driver.findElement(By.id("address")).sendKeys("Druga ulica");
         Thread.sleep(500);
         driver.findElement(By.xpath("/html/body/app-root/div/app-profile/div/form[1]/div[3]/div/button")).click();
-        Thread.sleep(5000);
+        Thread.sleep(1500);
 
         try {
             // Check if success message appears
-            WebElement successMessage = driver.findElement(By.xpath("//*[contains(text(),'Your profile is successfully updated!')]"));
+            WebElement successMessage = driver.findElement(By.xpath("//*[contains(@class, 'alert-success')]"));
             System.out.println("Test Passed: Profile updated successfully!");
         } catch (NoSuchElementException e) {
             // If success message doesn't appear, fail the test
